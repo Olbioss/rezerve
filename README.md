@@ -342,8 +342,9 @@ Probed directly against the sandbox keys in `.env`:
   free demo; the slot-loading race, with the API stubbed so the previous
   day's answer arrives last (it fails if the fix is reverted); the demo login;
   the panel's link to the feedback board, desktop and phone; not-found pages;
-  security headers; link previews; old addresses; the calendar file; and a
-  customer cancelling, after which the same time can be booked again
+  security headers; link previews; old addresses; the calendar file; what a
+  paid booking's page says about the kapora a day out and inside the day; and
+  a customer cancelling, after which the same time can be booked again
 
 ### Architecture notes
 

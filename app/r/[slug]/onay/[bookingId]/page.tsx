@@ -8,6 +8,7 @@ import {
   customerCanCancel,
   REFUND_NOTICE_HOURS,
   refundDeadline,
+  refundsDeposit,
 } from "@/lib/booking/cancellation-policy";
 import {
   confirmationPath,
@@ -17,6 +18,7 @@ import {
 import { getBusinessBySlug } from "@/lib/booking/get-available-slots";
 import { bookingCalendarEvent } from "@/lib/calendar/booking-event";
 import { googleCalendarUrl } from "@/lib/calendar/ics";
+import { kaporaNote } from "@/lib/email/copy";
 import { formatMoney } from "@/lib/format";
 import { currentSlugFor } from "@/lib/slug-history";
 import { BookingSkeleton } from "../../booking-skeleton";
@@ -114,7 +116,8 @@ async function Confirmation({
     minute: "2-digit",
     hour12: false,
   });
-  const cancellable = customerCanCancel(booking, new Date());
+  const now = new Date();
+  const cancellable = customerCanCancel(booking, now);
   const cancelledByCustomer = booking.cancelledBy === "customer";
   const refundWasDue =
     paid && booking.cancelledAt !== null && booking.cancelledAt <= deadline;
@@ -190,9 +193,10 @@ async function Confirmation({
               <div className="mt-8 grid justify-items-center gap-2">
                 {paid && (
                   <p className="max-w-sm text-muted-foreground text-xs leading-relaxed">
-                    Randevudan {REFUND_NOTICE_HOURS} saat öncesine kadar (
-                    {deadlineText}) iptal ederseniz kaporanız iade edilir; daha
-                    sonra iptal ederseniz kapora işletmede kalır.
+                    {kaporaNote({
+                      deadlineText,
+                      refundable: refundsDeposit(booking.startsAt, now),
+                    })}
                   </p>
                 )}
                 <CancelBooking

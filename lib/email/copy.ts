@@ -118,10 +118,11 @@ export function reminderIntro({
 }
 
 /**
- * A paid kapora's terms, as they stand when the email goes. Any email can
- * arrive after the refund deadline: a booking made or moved to inside the
- * next day, or a reminder for an early appointment tomorrow. Promising a
- * refund then would be wrong.
+ * A paid kapora's terms, as they stand when the email goes or the booking's
+ * page is opened. Either can come after the refund deadline: a booking made
+ * or moved to inside the next day, a reminder for an early appointment
+ * tomorrow, or the page opened on the day itself. Promising a refund then
+ * would be wrong.
  */
 export function kaporaNote({
   deadlineText,
